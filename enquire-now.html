@@ -62,21 +62,6 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Top Alert Strip */
-    .egx-top-strip {
-      background: linear-gradient(90deg, #1b0b42 0%, #3b0ca3 50%, #1b0b42 100%);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 500;
-      text-align: center;
-      padding: 9px 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .egx-top-strip strong {
-      color: #fde68a;
-      font-weight: 700;
-    }
-
     /* Minimal Distraction-Free Header */
     .egx-header {
       background: var(--egx-bg-dark);
@@ -143,17 +128,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-    }
-    .egx-campus-pill {
-      display: none;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      color: #e2e8f0;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 7px 12px;
-      border-radius: 999px;
     }
     .egx-call-btn {
       display: inline-flex;
@@ -715,54 +689,509 @@
       color: var(--egx-text-muted);
     }
 
-    /* Campus & Hiring Ecosystem Block */
-    .egx-campus-grid {
+    /* Latest 20 Placements Update Section */
+    .egx-placements-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+    .egx-pl-sidebar {
+      background: linear-gradient(170deg, #16094d 0%, #0a0428 100%);
+      color: #fff;
+      border-radius: var(--egx-radius-lg);
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--egx-shadow-sm);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .egx-pl-sidebar h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 14px;
+    }
+    .egx-pl-sidebar p {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+    .egx-pl-pill-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      color: #0f172a;
+      text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 10px 10px 18px;
+      border-radius: 999px;
+      margin-bottom: 26px;
+      transition: transform 0.15s ease;
+    }
+    .egx-pl-pill-cta:hover {
+      transform: translateY(-1px);
+    }
+    .egx-pl-pill-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      display: grid;
+      place-items: center;
+      color: #334155;
+      font-size: 15px;
+    }
+    .egx-pl-chart-box {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 18px;
+    }
+    .egx-pl-chart-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 14px;
+    }
+    .egx-pl-chart {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      align-items: end;
+      height: 120px;
+      padding: 10px 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .egx-pl-bar-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+    }
+    .egx-pl-bar-val {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #bef264;
+      margin-bottom: 4px;
+    }
+    .egx-pl-bar {
+      width: 100%;
+      max-width: 16px;
+      border-radius: 4px 4px 0 0;
+      background: linear-gradient(180deg, #bef264 0%, #4ade80 55%, #16a34a 100%);
+    }
+    .egx-pl-chart-labels {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      text-align: center;
+      font-size: 10.5px;
+      color: #cbd5e1;
+      padding: 6px 6px 0;
+    }
+    .egx-pl-board {
+      background: #fff;
+      border: 1px solid var(--egx-border);
+      border-radius: var(--egx-radius-lg);
+      padding: 18px;
+      box-shadow: var(--egx-shadow-sm);
+      min-width: 0;
+      max-width: 100%;
+    }
+    .egx-pl-board-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .egx-pl-board-head h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e1b4b;
+    }
+    .egx-pl-board-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #065f46;
+      background: var(--egx-emerald-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .egx-pl-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .egx-pl-card {
+      border: 1px solid #eef2f7;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      background: #fff;
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .egx-pl-card:hover {
+      border-color: #c4b5fd;
+      transform: translateY(-2px);
+    }
+    .egx-pl-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 999px;
+      margin: 0 auto 10px;
+      background: linear-gradient(135deg, #ede9fe 0%, #e0e7ff 100%);
+      border: 2px solid #e2e8f0;
+      display: grid;
+      place-items: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+      color: #312e81;
+      position: relative;
+    }
+    .egx-pl-avatar::after {
+      content: '✓';
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #10b981;
+      color: #fff;
+      font-size: 10px;
+      display: grid;
+      place-items: center;
+      border: 2px solid #fff;
+    }
+    .egx-pl-role {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .egx-pl-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--egx-text);
+      margin-bottom: 2px;
+    }
+    .egx-pl-company {
+      font-size: 11px;
+      color: var(--egx-text-muted);
+    }
+
+    /* YouTube Shorts Video Testimonials Section */
+    .egx-videos-section {
+      background: linear-gradient(155deg, #1b0a52 0%, #2e1065 100%);
+      color: #fff;
+      padding: 64px 0;
+    }
+    .egx-videos-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .egx-videos-head .egx-kicker {
+      color: #fde68a;
+    }
+    .egx-videos-head h2 {
+      color: #fff;
+      font-size: clamp(25px, 3.3vw, 36px);
+      margin-bottom: 8px;
+    }
+    .egx-videos-head p {
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+    .egx-shorts-shell {
+      position: relative;
+    }
+    .egx-shorts-track {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: 76%;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .egx-shorts-track::-webkit-scrollbar {
+      display: none;
+    }
+    .egx-short-card {
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+    }
+    .egx-short-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 15.5;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0f0725;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+    .egx-short-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .egx-short-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(14,7,37,0.12) 0%, rgba(14,7,37,0.65) 100%);
+      display: grid;
+      place-items: center;
+      transition: background 0.15s ease;
+    }
+    .egx-short-frame:hover .egx-short-overlay {
+      background: rgba(14, 7, 37, 0.35);
+    }
+    .egx-yt-play {
+      width: 60px;
+      height: 42px;
+      border-radius: 12px;
+      background: #ff0000;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 24px rgba(255, 0, 0, 0.45);
+    }
+    .egx-yt-play::after {
+      content: '';
+      border-style: solid;
+      border-width: 9px 0 9px 16px;
+      border-color: transparent transparent transparent #ffffff;
+      margin-left: 3px;
+    }
+    .egx-short-badge {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .egx-short-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .egx-short-meta {
+      text-align: center;
+      padding-top: 12px;
+    }
+    .egx-short-meta strong {
+      display: block;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 15.5px;
+      color: #fff;
+    }
+    .egx-short-meta span {
+      font-size: 12.5px;
+      color: #cbd5e1;
+      font-style: italic;
+    }
+    .egx-shorts-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+    .egx-carousel-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .egx-carousel-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .egx-shorts-all-link {
+      color: #fde68a;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      padding: 9px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Embedded GMB Reviews & Map Hub */
+    .egx-gmb-banner {
+      background: #fff;
+      border: 1px solid var(--egx-border);
+      border-radius: var(--egx-radius);
+      padding: 18px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      box-shadow: var(--egx-shadow-sm);
+    }
+    .egx-gmb-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .egx-g-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .egx-gmb-score-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .egx-gmb-score {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--egx-text);
+    }
+    .egx-stars {
+      color: #f59e0b;
+      letter-spacing: 1px;
+      font-size: 16px;
+    }
+    .egx-gmb-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0f172a;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 9px;
+    }
+    .egx-gmb-grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 24px;
-      align-items: center;
+      align-items: start;
     }
-    .egx-campus-panel {
+    .egx-map-card {
       background: var(--egx-bg-dark);
       color: #fff;
       border-radius: var(--egx-radius-lg);
-      padding: 28px;
+      overflow: hidden;
+      box-shadow: var(--egx-shadow-sm);
     }
-    .egx-campus-panel h3 {
-      font-size: 22px;
-      margin-bottom: 10px;
+    .egx-map-frame {
+      width: 100%;
+      height: 290px;
+      border: 0;
+      display: block;
+    }
+    .egx-map-info {
+      padding: 22px;
+    }
+    .egx-map-info h3 {
       color: #fff;
+      font-size: 19px;
+      margin-bottom: 10px;
     }
-    .egx-campus-meta {
-      list-style: none;
+    .egx-reviews-grid {
       display: grid;
-      gap: 12px;
-      margin: 18px 0 22px;
-      font-size: 14px;
-      color: #e2e8f0;
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
-    .egx-hiring-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-    .egx-partner-box {
+    .egx-review-card {
       background: #fff;
       border: 1px solid var(--egx-border);
-      border-radius: 12px;
-      padding: 18px 14px;
-      text-align: center;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      color: #334155;
+      border-radius: var(--egx-radius);
+      padding: 18px;
+      box-shadow: var(--egx-shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
     }
-    .egx-partner-box span {
-      display: block;
+    .egx-rev-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .egx-rev-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .egx-rev-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #ede9fe;
+      color: #5b21b6;
+      font-weight: 800;
+      font-size: 13px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .egx-rev-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--egx-text);
+    }
+    .egx-rev-date {
       font-size: 11.5px;
-      font-weight: 500;
       color: #64748b;
-      margin-top: 3px;
+    }
+    .egx-rev-text {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.55;
     }
 
     /* FAQ Accordion */
@@ -888,31 +1317,33 @@
     .egx-m-apply { background: var(--egx-primary); color: #fff; }
 
     /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .egx-pl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .egx-shorts-track { grid-auto-columns: 44%; }
+      .egx-reviews-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (min-width: 768px) {
-      .egx-campus-pill { display: inline-flex; }
-      .egx-course-grid { grid-template-columns: repeat(2, 1fr); }
-      .egx-steps-grid { grid-template-columns: repeat(2, 1fr); }
-      .egx-trust-strip { grid-template-columns: repeat(4, 1fr); }
-      .egx-hiring-grid { grid-template-columns: repeat(3, 1fr); }
+      .egx-course-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .egx-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .egx-trust-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .egx-shorts-track { grid-auto-columns: calc(33.333% - 12px); }
       .egx-mobile-bar { display: none; }
       .egx-footer { padding-bottom: 32px; }
     }
     @media (min-width: 1024px) {
       .egx-hero { padding: 56px 0 76px; }
       .egx-hero-grid { grid-template-columns: 1.15fr 0.85fr; gap: 44px; }
-      .egx-course-grid { grid-template-columns: repeat(3, 1fr); }
-      .egx-steps-grid { grid-template-columns: repeat(4, 1fr); }
-      .egx-campus-grid { grid-template-columns: 1fr 1fr; }
+      .egx-placements-wrap { grid-template-columns: 310px minmax(0, 1fr); }
+      .egx-pl-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+      .egx-pl-board { padding: 22px; }
+      .egx-course-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .egx-steps-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .egx-gmb-grid { grid-template-columns: 0.9fr 1.1fr; }
     }
   </style>
 </head>
 <body>
   <div class="egx-lp-root">
-
-    <!-- Top Strip -->
-    <div class="egx-top-strip">
-      <strong>New Sector V &amp; Live Online Batches Enrolling</strong> — 100% Placement Guarantee for College Students &amp; Fresh Graduates | MSME Registered (<span class="egx-num">UDYAM-WB-10-0197721</span>)
-    </div>
 
     <!-- Distraction-Free Header -->
     <header class="egx-header">
@@ -925,9 +1356,6 @@
           </div>
         </a>
         <div class="egx-header-actions">
-          <div class="egx-campus-pill">
-            <span>Sector V, DP Block, Kolkata &amp; Online</span>
-          </div>
           <a href="tel:+916291819183" class="egx-call-btn egx-track-phone" data-channel="header_call">
             Call +91 62918 19183
           </a>
@@ -970,8 +1398,8 @@
               <span>Placement Guarantee</span>
             </div>
             <div class="egx-trust-stat">
-              <strong class="egx-num">4.7 &#9733;</strong>
-              <span>Verified Google Rating</span>
+              <strong class="egx-num">4.6 &#9733;</strong>
+              <span class="egx-num">758+ Google Reviews</span>
             </div>
             <div class="egx-trust-stat">
               <strong class="egx-num">13</strong>
@@ -1119,8 +1547,92 @@
       </div>
     </section>
 
+    <!-- Latest 20 Placements Update Section (From Homepage) -->
+    <section class="egx-section egx-section-alt" id="egx-placements">
+      <div class="egx-container">
+        <div class="egx-placements-wrap">
+          <!-- Left Indigo Summary & 6-Month Bar Chart -->
+          <div class="egx-pl-sidebar">
+            <div>
+              <h2>Placements</h2>
+              <p>
+                We have established strong partnerships with <span class="egx-num">100+</span> software companies across Kolkata. Every year, these companies recruit our students, helping them build successful and rewarding careers in the IT industry. At Euphoria GenX, we focus on industry-oriented training, hands-on learning, and real-world project experience to make our students industry-ready. With <strong>100% Placement Guarantee</strong>, dedicated career guidance, and strong industry connections, we help you turn skills into career offers.
+              </p>
+              <a href="#egx-hero-form" class="egx-pl-pill-cta">
+                <span>Book Free Demo &amp; Fee Plan</span>
+                <span class="egx-pl-pill-arrow">&rarr;</span>
+              </a>
+            </div>
+
+            <div class="egx-pl-chart-box">
+              <div class="egx-pl-chart-title">Last 6 Months' Placements</div>
+              <div class="egx-pl-chart" aria-label="Last 6 Months Placements Chart">
+                <div class="egx-pl-bar-col">
+                  <span class="egx-pl-bar-val egx-num">8</span>
+                  <div class="egx-pl-bar" style="height: 55%;"></div>
+                </div>
+                <div class="egx-pl-bar-col">
+                  <span class="egx-pl-bar-val egx-num">9</span>
+                  <div class="egx-pl-bar" style="height: 64%;"></div>
+                </div>
+                <div class="egx-pl-bar-col">
+                  <span class="egx-pl-bar-val egx-num">11</span>
+                  <div class="egx-pl-bar" style="height: 82%;"></div>
+                </div>
+                <div class="egx-pl-bar-col">
+                  <span class="egx-pl-bar-val egx-num">10</span>
+                  <div class="egx-pl-bar" style="height: 74%;"></div>
+                </div>
+                <div class="egx-pl-bar-col">
+                  <span class="egx-pl-bar-val egx-num">8</span>
+                  <div class="egx-pl-bar" style="height: 56%;"></div>
+                </div>
+                <div class="egx-pl-bar-col">
+                  <span class="egx-pl-bar-val egx-num">9</span>
+                  <div class="egx-pl-bar" style="height: 66%;"></div>
+                </div>
+              </div>
+              <div class="egx-pl-chart-labels">
+                <span>May</span><span>June</span><span>July</span><span>Aug</span><span>Sept</span><span>Oct</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Latest 20 Placements Grid -->
+          <div class="egx-pl-board">
+            <div class="egx-pl-board-head">
+              <h3>Latest 20 placements</h3>
+              <span class="egx-pl-board-tag">Verified Hiring Outcomes</span>
+            </div>
+            <div class="egx-pl-grid">
+              <div class="egx-pl-card"><div class="egx-pl-avatar">KG</div><span class="egx-pl-role">Systems Associate</span><div class="egx-pl-name">Kathamrita Ghosh</div><div class="egx-pl-company">Infosys</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">AS</div><span class="egx-pl-role" title="Data Analyst cum Project Coordinator">Data Analyst cum Project Coordinator</span><div class="egx-pl-name">Anindita Sarkar</div><div class="egx-pl-company">Devant IT Solutions</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">GM</div><span class="egx-pl-role">Data Annotation Intern</span><div class="egx-pl-name">Gourab Mukhopadhaya</div><div class="egx-pl-company">ARC Document Solutions</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">SD</div><span class="egx-pl-role">Node JS Developer</span><div class="egx-pl-name">Sangramjit Das</div><div class="egx-pl-company">Webhibe Technologies</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">AM</div><span class="egx-pl-role">Data Analyst</span><div class="egx-pl-name">Ayan Mallick</div><div class="egx-pl-company">A H K &amp; Company</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">PN</div><span class="egx-pl-role">SEO Internship</span><div class="egx-pl-name">Papia Nath</div><div class="egx-pl-company">Webvio Technologies</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">AG</div><span class="egx-pl-role">Digital Marketing Executive</span><div class="egx-pl-name">Arghya Ghosh</div><div class="egx-pl-company">Bluconnect Media</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">SC</div><span class="egx-pl-role">Digital Marketing Executive</span><div class="egx-pl-name">Sumita Chakraborty</div><div class="egx-pl-company">Ikwan India Pvt. Ltd.</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">KD</div><span class="egx-pl-role">Analyst Trainee</span><div class="egx-pl-name">Krishanu Deb</div><div class="egx-pl-company">Cognizant</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">MC</div><span class="egx-pl-role">Graphic Designer</span><div class="egx-pl-name">Monali Chowdhury</div><div class="egx-pl-company">SAR Venture &amp; Softwares Pvt. Ltd.</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">SM</div><span class="egx-pl-role">Frontend Developer</span><div class="egx-pl-name">Sayantini Mukherjee</div><div class="egx-pl-company">Encoders Unlimited</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">BP</div><span class="egx-pl-role">Full Stack Developer</span><div class="egx-pl-name">Bivash Pandey</div><div class="egx-pl-company">Ikwan India Pvt. Ltd.</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">AF</div><span class="egx-pl-role">US Web Consultant</span><div class="egx-pl-name">Aziz Fatema</div><div class="egx-pl-company">ATA Analytiq</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">ND</div><span class="egx-pl-role">Junior Web Developer</span><div class="egx-pl-name">Niladri Das</div><div class="egx-pl-company">ATA Analytiq</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">SM</div><span class="egx-pl-role">Credit Analyst</span><div class="egx-pl-name">Soutik Mitra</div><div class="egx-pl-company">Bandhan Bank</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">SM</div><span class="egx-pl-role">Junior Software Developer</span><div class="egx-pl-name">Sohel Mallik</div><div class="egx-pl-company">Magicmatic</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">DG</div><span class="egx-pl-role">Junior Developer</span><div class="egx-pl-name">Debottam Ghosh</div><div class="egx-pl-company">Techimpace</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">AD</div><span class="egx-pl-role">Web-Developer</span><div class="egx-pl-name">Ankan Das</div><div class="egx-pl-company">Sign In Creative Media</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">SM</div><span class="egx-pl-role">Laravel Web Developer</span><div class="egx-pl-name">Sayan Mondal</div><div class="egx-pl-company">Techware Hut</div></div>
+              <div class="egx-pl-card"><div class="egx-pl-avatar">SK</div><span class="egx-pl-role">Software Engineer</span><div class="egx-pl-name">Sayan Kumar Modak</div><div class="egx-pl-company">Devant IT Solutions Pvt. Ltd.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- All 13 Live Job-Oriented Courses (Zero Prices) -->
-    <section class="egx-section egx-section-alt" id="egx-tracks">
+    <section class="egx-section" id="egx-tracks">
       <div class="egx-container">
         <div class="egx-section-head">
           <span class="egx-kicker">Complete Curriculum Catalog</span>
@@ -1434,8 +1946,115 @@
       </div>
     </section>
 
+    <!-- Video Testimonials Section (YouTube Shorts @euphoriagenx7584) -->
+    <section class="egx-videos-section" id="egx-testimonials">
+      <div class="egx-container">
+        <div class="egx-videos-head">
+          <span class="egx-kicker">Testimonials</span>
+          <h2>What Our Students Say</h2>
+          <p>Real student stories from Kolkata colleges &amp; graduates &mdash; click any video to watch directly.</p>
+        </div>
+
+        <div class="egx-shorts-shell">
+          <div class="egx-shorts-track" id="egx-shorts-track">
+            <div class="egx-short-card">
+              <div class="egx-short-frame" data-ytid="25Fn-biv8I8" role="button" tabindex="0" aria-label="Play testimonial by Debraj Roy">
+                <img src="https://euphoriagenx.com/wp-content/uploads/2023/08/DebrajRoy.png" data-fallback="https://i.ytimg.com/vi/25Fn-biv8I8/hqdefault.jpg" alt="Debraj Roy testimonial" loading="lazy" />
+                <div class="egx-short-overlay"><div class="egx-yt-play"></div></div>
+                <span class="egx-short-badge">Watch on YouTube Shorts</span>
+              </div>
+              <div class="egx-short-meta">
+                <strong>Debraj Roy</strong>
+                <span>BCA Final Year</span>
+              </div>
+            </div>
+
+            <div class="egx-short-card">
+              <div class="egx-short-frame" data-ytid="oNnao1HfNpE" role="button" tabindex="0" aria-label="Play testimonial by Aniket Dey">
+                <img src="https://euphoriagenx.com/wp-content/uploads/2022/06/AniketDey.png" data-fallback="https://i.ytimg.com/vi/oNnao1HfNpE/hqdefault.jpg" alt="Aniket Dey testimonial" loading="lazy" />
+                <div class="egx-short-overlay"><div class="egx-yt-play"></div></div>
+                <span class="egx-short-badge">Watch on YouTube Shorts</span>
+              </div>
+              <div class="egx-short-meta">
+                <strong>Aniket Dey</strong>
+                <span>BCA</span>
+              </div>
+            </div>
+
+            <div class="egx-short-card">
+              <div class="egx-short-frame" data-ytid="tkbCmGKHaOI" role="button" tabindex="0" aria-label="Play testimonial by Soumyadeep Manna">
+                <img src="https://euphoriagenx.com/wp-content/uploads/2022/06/SoumyadeepManna.png" data-fallback="https://i.ytimg.com/vi/tkbCmGKHaOI/hqdefault.jpg" alt="Soumyadeep Manna testimonial" loading="lazy" />
+                <div class="egx-short-overlay"><div class="egx-yt-play"></div></div>
+                <span class="egx-short-badge">Watch on YouTube Shorts</span>
+              </div>
+              <div class="egx-short-meta">
+                <strong>Soumyadeep Manna</strong>
+                <span>Career Program Student</span>
+              </div>
+            </div>
+
+            <div class="egx-short-card">
+              <div class="egx-short-frame" data-ytid="0XGw7bQFmvQ" role="button" tabindex="0" aria-label="Play testimonial by Riya Ghosh">
+                <img src="https://euphoriagenx.com/wp-content/uploads/2023/08/RiyaGhosh-1.jpg" data-fallback="https://i.ytimg.com/vi/0XGw7bQFmvQ/hqdefault.jpg" alt="Riya Ghosh MERN Stack testimonial" loading="lazy" />
+                <div class="egx-short-overlay"><div class="egx-yt-play"></div></div>
+                <span class="egx-short-badge">Watch on YouTube Shorts</span>
+              </div>
+              <div class="egx-short-meta">
+                <strong>Riya Ghosh</strong>
+                <span>MERN Stack &bull; Kalyani JIS Final Year</span>
+              </div>
+            </div>
+
+            <div class="egx-short-card">
+              <div class="egx-short-frame" data-ytid="05Jta4icg4E" role="button" tabindex="0" aria-label="Play testimonial by Sagnik Roy">
+                <img src="https://euphoriagenx.com/wp-content/uploads/2023/08/SagnikRoy-1.jpg" data-fallback="https://i.ytimg.com/vi/05Jta4icg4E/hqdefault.jpg" alt="Sagnik Roy Django testimonial" loading="lazy" />
+                <div class="egx-short-overlay"><div class="egx-yt-play"></div></div>
+                <span class="egx-short-badge">Watch on YouTube Shorts</span>
+              </div>
+              <div class="egx-short-meta">
+                <strong>Sagnik Roy</strong>
+                <span>Django Web Dev &bull; Kalyani JIS Final Year</span>
+              </div>
+            </div>
+
+            <div class="egx-short-card">
+              <div class="egx-short-frame" data-ytid="HcbOmK2y7n4" role="button" tabindex="0" aria-label="Play testimonial by Ankita Nandi">
+                <img src="https://euphoriagenx.com/wp-content/uploads/2023/07/AnkitaNandy.png" data-fallback="https://i.ytimg.com/vi/HcbOmK2y7n4/hqdefault.jpg" alt="Ankita Nandi BCA testimonial" loading="lazy" />
+                <div class="egx-short-overlay"><div class="egx-yt-play"></div></div>
+                <span class="egx-short-badge">Watch on YouTube Shorts</span>
+              </div>
+              <div class="egx-short-meta">
+                <strong>Ankita Nandi</strong>
+                <span>BCA 3rd Year</span>
+              </div>
+            </div>
+
+            <div class="egx-short-card">
+              <div class="egx-short-frame" data-ytid="ChmNLs9sHyA" role="button" tabindex="0" aria-label="Play testimonial by Rajnandan Roy">
+                <img src="https://euphoriagenx.com/wp-content/uploads/2023/08/RajMajumdar-1.jpg" data-fallback="https://i.ytimg.com/vi/ChmNLs9sHyA/hqdefault.jpg" alt="Rajnandan Roy Web Dev testimonial" loading="lazy" />
+                <div class="egx-short-overlay"><div class="egx-yt-play"></div></div>
+                <span class="egx-short-badge">Watch on YouTube Shorts</span>
+              </div>
+              <div class="egx-short-meta">
+                <strong>Rajnandan Roy</strong>
+                <span>Web Development Training</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="egx-shorts-nav">
+            <button type="button" class="egx-carousel-btn" id="egx-shorts-prev" aria-label="Previous testimonials">&larr;</button>
+            <a href="https://www.youtube.com/@euphoriagenx7584/shorts" target="_blank" rel="noopener noreferrer" class="egx-shorts-all-link">
+              Watch All Shorts &rarr;
+            </a>
+            <button type="button" class="egx-carousel-btn" id="egx-shorts-next" aria-label="Next testimonials">&rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Competitive Comparison Matrix -->
-    <section class="egx-section">
+    <section class="egx-section egx-section-alt">
       <div class="egx-container">
         <div class="egx-section-head">
           <span class="egx-kicker">Why Students Switch To Euphoria GenX</span>
@@ -1487,7 +2106,7 @@
     </section>
 
     <!-- 4-Step Career Journey -->
-    <section class="egx-section egx-section-alt">
+    <section class="egx-section">
       <div class="egx-container">
         <div class="egx-section-head">
           <span class="egx-kicker">Structured 6-Month Pathway</span>
@@ -1518,43 +2137,176 @@
       </div>
     </section>
 
-    <!-- Sector V Campus & Hiring Network -->
-    <section class="egx-section">
-      <div class="egx-container egx-campus-grid">
-        <div class="egx-campus-panel">
-          <span class="egx-kicker" style="color: #fde68a;">Visit Our Kolkata Tech Hub</span>
-          <h3>Train Inside Salt Lake Sector V's IT Ecosystem</h3>
-          <p style="color: #cbd5e1; font-size: 14.5px;">
-            Join offline mentor-led classes right in the heart of Kolkata's IT corridor or attend interactive live online sessions from anywhere in India.
-          </p>
-          <ul class="egx-campus-meta">
-            <li><strong>Campus Address:</strong> Plot No. 6, DP Block, Sector V, Bidhannagar, Kolkata, West Bengal 700091</li>
-            <li><strong>Registration:</strong> MSME Registered (<span class="egx-num">UDYAM-WB-10-0197721</span>) &bull; Parent Entity: Techno Exponent</li>
-            <li><strong>Counselling Desk:</strong> <span class="egx-num">+91 62918 19183</span> &bull; campus@euphoriagenx.com</li>
-            <li><strong>Batch Flexibility:</strong> College-friendly Weekday &amp; Weekend schedules</li>
-          </ul>
-          <a href="#egx-hero-form" class="egx-btn-gold">Book a Free Sector V Campus Demo &rarr;</a>
+    <!-- Embedded Google Reviews (GMB) & Sector V Interactive Map -->
+    <section class="egx-section egx-section-alt" id="egx-gmb-reviews">
+      <div class="egx-container">
+        <div class="egx-section-head">
+          <span class="egx-kicker">Verified Google Business Profile</span>
+          <h2>Trusted by 750+ Students on Google Maps</h2>
+          <p>Read real, unedited student reviews and locate our Salt Lake Sector V campus in Kolkata.</p>
         </div>
 
-        <div>
-          <h3 style="font-size: 22px; margin-bottom: 8px;">Placement &amp; Industry Ecosystem</h3>
-          <p style="font-size: 14.5px; color: var(--egx-text-muted); margin-bottom: 18px;">
-            Our placement cell connects trained graduates with active recruiters across IT services, product startups, digital agencies, and analytics teams.
-          </p>
-          <div class="egx-hiring-grid">
-            <div class="egx-partner-box">Techno Exponent<span>Parent IT Organization</span></div>
-            <div class="egx-partner-box">Face IT Systems LLP<span>Technology Recruiter</span></div>
-            <div class="egx-partner-box">Simcreative Consultancy<span>IT &amp; Digital Partner</span></div>
-            <div class="egx-partner-box">Unizo<span>Software Hiring Partner</span></div>
-            <div class="egx-partner-box">Sector V Tech Startups<span>Direct Interview Drives</span></div>
-            <div class="egx-partner-box">Pan-India Remote Teams<span>Analytics &amp; Dev Roles</span></div>
+        <div class="egx-gmb-banner">
+          <div class="egx-gmb-brand">
+            <div class="egx-g-logo" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+              </svg>
+            </div>
+            <div>
+              <strong style="display: block; font-size: 15px;">Euphoria GenX | Best IT Training in Kolkata | Job Oriented Courses</strong>
+              <div class="egx-gmb-score-row">
+                <span class="egx-gmb-score egx-num">4.6</span>
+                <span class="egx-stars" aria-label="4.6 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                <span style="font-size: 13px; color: var(--egx-text-muted);" class="egx-num">(758 Google Reviews)</span>
+              </div>
+            </div>
+          </div>
+          <a href="https://maps.app.goo.gl/SE8Ub36NJeppSAcR6" target="_blank" rel="noopener noreferrer" class="egx-gmb-link">
+            Read All 758 Reviews on Google &rarr;
+          </a>
+        </div>
+
+        <div class="egx-gmb-grid">
+          <!-- Embedded Official Google Map + Campus Details -->
+          <div class="egx-map-card">
+            <iframe
+              class="egx-map-frame"
+              title="Euphoria GenX Sector V Kolkata Google Map"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.121132433181!2d88.4353038!3d22.5745724!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a02751b1eceec61%3A0x7cfb46659319d2cb!2sEuphoria%20GenX%20%7C%20Best%20IT%20Training%20in%20Kolkata%20%7C%20Job%20Oriented%20Courses!5e0!3m2!1sen!2sin!4v1798025774787!5m2!1sen!2sin"
+              loading="lazy"
+              allowfullscreen=""
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="egx-map-info">
+              <span class="egx-kicker" style="color: #fde68a;">Visit Our Kolkata Tech Hub</span>
+              <h3>Imagine Techpark, Sector V</h3>
+              <p style="font-size: 13.5px; color: #cbd5e1; margin-bottom: 14px;">
+                Plot No. 6, Imagine Techpark 23rd Floor, Salt Lake Bypass, DP Block, Sector V, Kolkata, West Bengal 700091 &bull; MSME Reg: <span class="egx-num">UDYAM-WB-10-0197721</span>
+              </p>
+              <a href="#egx-hero-form" class="egx-btn-gold" style="width: 100%; justify-content: center;">Book a Free Sector V Campus Demo &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Real Verbatim Google Business Reviews -->
+          <div class="egx-reviews-grid">
+            <article class="egx-review-card">
+              <div>
+                <div class="egx-rev-top">
+                  <div class="egx-rev-user">
+                    <div class="egx-rev-avatar">DK</div>
+                    <div>
+                      <div class="egx-rev-name">Debajyoti Kundu</div>
+                      <div class="egx-rev-date">3 weeks ago &bull; Google Review</div>
+                    </div>
+                  </div>
+                  <span class="egx-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <p class="egx-rev-text" style="margin-top: 10px;">
+                  "The MERN Stack training was very informative and helpful. The trainer explained every topic clearly with practical examples. The sessions were well-organized, interactive, and easy to understand."
+                </p>
+              </div>
+            </article>
+
+            <article class="egx-review-card">
+              <div>
+                <div class="egx-rev-top">
+                  <div class="egx-rev-user">
+                    <div class="egx-rev-avatar">SN</div>
+                    <div>
+                      <div class="egx-rev-name">Subhro Nath</div>
+                      <div class="egx-rev-date">3 months ago &bull; Google Review</div>
+                    </div>
+                  </div>
+                  <span class="egx-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <p class="egx-rev-text" style="margin-top: 10px;">
+                  "I just completed the Mern Stack course from euphoria genx and the experience is just awesome, I have learnt many things under the guidance of Partha Koley Sir, which helped me to develop my skills in web development."
+                </p>
+              </div>
+            </article>
+
+            <article class="egx-review-card">
+              <div>
+                <div class="egx-rev-top">
+                  <div class="egx-rev-user">
+                    <div class="egx-rev-avatar">SM</div>
+                    <div>
+                      <div class="egx-rev-name">Santanu Mandal</div>
+                      <div class="egx-rev-date">3 weeks ago &bull; Google Review</div>
+                    </div>
+                  </div>
+                  <span class="egx-stars">&#9733;&#9733;&#9733;&#9733;&#9734;</span>
+                </div>
+                <p class="egx-rev-text" style="margin-top: 10px;">
+                  "Recently completed my industrial training in the field of mern stack from euphoria genx which helped me in achieving an internship. They got highly skillful trainers and helped with my college minor project. College: SETGOI."
+                </p>
+              </div>
+            </article>
+
+            <article class="egx-review-card">
+              <div>
+                <div class="egx-rev-top">
+                  <div class="egx-rev-user">
+                    <div class="egx-rev-avatar">PR</div>
+                    <div>
+                      <div class="egx-rev-name">Prayas</div>
+                      <div class="egx-rev-date">6 days ago &bull; Google Review</div>
+                    </div>
+                  </div>
+                  <span class="egx-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <p class="egx-rev-text" style="margin-top: 10px;">
+                  "I am very glad to have this opportunity to get intern here. Last few months my teachers are training us with their fulfilment commitment. Very nice experience..."
+                </p>
+              </div>
+            </article>
+
+            <article class="egx-review-card">
+              <div>
+                <div class="egx-rev-top">
+                  <div class="egx-rev-user">
+                    <div class="egx-rev-avatar">AG</div>
+                    <div>
+                      <div class="egx-rev-name">AVISHEK GHOSH</div>
+                      <div class="egx-rev-date">3 weeks ago &bull; Google Review</div>
+                    </div>
+                  </div>
+                  <span class="egx-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <p class="egx-rev-text" style="margin-top: 10px;">
+                  "The Training was informative and well-organized. It improved my technical knowledge and practical skills. Overall, it was a great learning experience. College - Setgoi."
+                </p>
+              </div>
+            </article>
+
+            <article class="egx-review-card">
+              <div>
+                <div class="egx-rev-top">
+                  <div class="egx-rev-user">
+                    <div class="egx-rev-avatar">RD</div>
+                    <div>
+                      <div class="egx-rev-name">Rik Das</div>
+                      <div class="egx-rev-date">3 weeks ago &bull; Google Review</div>
+                    </div>
+                  </div>
+                  <span class="egx-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                </div>
+                <p class="egx-rev-text" style="margin-top: 10px;">
+                  "The practical sessions helped me strengthen my technical knowledge and problem-solving skills. Overall, it was a great learning experience."
+                </p>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Objection-Handling FAQ -->
-    <section class="egx-section egx-section-alt">
+    <section class="egx-section">
       <div class="egx-container">
         <div class="egx-section-head">
           <span class="egx-kicker">Student &amp; Parent FAQ</span>
@@ -1629,7 +2381,7 @@
     <footer class="egx-footer">
       <div class="egx-container">
         <p style="margin-bottom: 8px;">
-          &copy; <span id="egx-year">2026</span> Euphoria GenX &mdash; A Skill Development Initiative of Techno Exponent | Plot No. 6, DP Block, Sector V, Bidhannagar, Kolkata, West Bengal 700091 | MSME Reg: <span class="egx-num">UDYAM-WB-10-0197721</span>
+          &copy; <span id="egx-year">2026</span> Euphoria GenX &mdash; A Skill Development Initiative of Techno Exponent | Plot No. 6, Imagine Techpark 23rd Floor, DP Block, Sector V, Kolkata 700091 | MSME Reg: <span class="egx-num">UDYAM-WB-10-0197721</span>
         </p>
         <p>
           <a href="https://euphoriagenx.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a> &bull;
@@ -1919,6 +2671,47 @@
         );
         document.getElementById('egx-wa-handoff').href = 'https://wa.me/' + EGX_CONFIG.whatsappPhone + '?text=' + waMsg;
         successViewEl.classList.remove('egx-hidden');
+      });
+
+      // YouTube Shorts Carousel Controls & Lazy Click-to-Play
+      var shortsTrack = document.getElementById('egx-shorts-track');
+      var prevBtn = document.getElementById('egx-shorts-prev');
+      var nextBtn = document.getElementById('egx-shorts-next');
+      if (shortsTrack && prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', function () {
+          shortsTrack.scrollBy({ left: -340, behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', function () {
+          shortsTrack.scrollBy({ left: 340, behavior: 'smooth' });
+        });
+      }
+      document.querySelectorAll('.egx-short-frame').forEach(function (frame) {
+        var img = frame.querySelector('img');
+        if (img) {
+          img.addEventListener('error', function () {
+            var fb = img.getAttribute('data-fallback');
+            if (fb && img.src !== fb) img.src = fb;
+          });
+        }
+        function loadVideo() {
+          var ytid = frame.getAttribute('data-ytid');
+          if (!ytid || frame.querySelector('iframe')) return;
+          var iframe = document.createElement('iframe');
+          iframe.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ytid) + '?autoplay=1&rel=0';
+          iframe.title = 'Euphoria GenX Student Testimonial';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+          iframe.allowFullscreen = true;
+          frame.innerHTML = '';
+          frame.appendChild(iframe);
+          pushEvent('egx_testimonial_play', { video_id: ytid });
+        }
+        frame.addEventListener('click', loadVideo);
+        frame.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            loadVideo();
+          }
+        });
       });
 
       // Track Phone & WhatsApp Clicks
