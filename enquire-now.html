@@ -423,19 +423,11 @@
       gap: 10px;
       align-items: center;
     }
-    .egx-consent-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 9px;
-      margin: 14px 0 16px;
+    .egx-consent-note {
+      margin: 12px 0 16px;
       font-size: 12px;
       color: var(--egx-text-muted);
-      line-height: 1.45;
-    }
-    .egx-consent-row input {
-      margin-top: 3px;
-      accent-color: var(--egx-primary);
-      flex-shrink: 0;
+      line-height: 1.5;
     }
     .egx-error-msg {
       color: #b91c1c;
@@ -1045,7 +1037,6 @@
                   <option value="Fresh Graduate / Fresher">Fresh Graduate / Passout Looking for First IT Job</option>
                   <option value="Working Professional">Working Professional (Career Switch / Upskilling)</option>
                   <option value="1st-2nd Year Student (Short Internship)">1st / 2nd Year College Student (Looking for Short Training)</option>
-                  <option value="Disqualified_Free_or_School">Class 10-12 Student / Looking Only for Free Course or Direct Job</option>
                 </select>
               </div>
 
@@ -1053,16 +1044,16 @@
                 <label>Preferred Training Mode *</label>
                 <div class="egx-mode-pills">
                   <label class="egx-mode-pill">
-                    <input type="radio" name="mode" value="Offline - Sector V Kolkata" checked />
-                    <span>Sector V Classroom</span>
+                    <input type="radio" name="mode" value="Offline" checked />
+                    <span>Offline</span>
                   </label>
                   <label class="egx-mode-pill">
-                    <input type="radio" name="mode" value="Live Online" />
-                    <span>Live Online</span>
+                    <input type="radio" name="mode" value="Online" />
+                    <span>Online</span>
                   </label>
                   <label class="egx-mode-pill">
                     <input type="radio" name="mode" value="Hybrid" />
-                    <span>Hybrid Mode</span>
+                    <span>Hybrid</span>
                   </label>
                 </div>
               </div>
@@ -1099,10 +1090,9 @@
                 </select>
               </div>
 
-              <label class="egx-consent-row">
-                <input type="checkbox" id="egx_consent" required />
-                <span>I understand this is a <strong>paid, mentor-led job-oriented course</strong> with 100% Placement Guarantee &amp; flexible EMI options, and authorize Euphoria GenX to call/WhatsApp me with my custom fee quote &amp; syllabus.</span>
-              </label>
+              <p class="egx-consent-note">
+                By clicking the button below, you agree that this is a <strong>paid, mentor-led job-oriented course</strong> with 100% Placement Guarantee &amp; flexible EMI options, and authorize Euphoria GenX to call/WhatsApp you with your custom fee quote &amp; syllabus.
+              </p>
 
               <div class="egx-form-actions">
                 <button type="button" id="egx-back-btn" class="egx-btn-secondary">&larr; Back</button>
@@ -1112,20 +1102,6 @@
               </div>
             </div>
           </form>
-
-          <!-- Soft Disqualifier for Free-Course / School Leads (Prevents Ad Waste) -->
-          <div id="egx-soft-disqualify" class="egx-soft-notice egx-hidden">
-            <h3>Program Notice: Designed for College Students &amp; Graduates</h3>
-            <p>
-              Our Job-Oriented Career Programs with <strong>100% Placement Guarantee</strong> are paid, intensive 6-month training tracks structured for college students and graduates. We do not offer free government laptops/schemes or direct non-training jobs.
-            </p>
-            <p style="margin-top: 8px;">
-              For college workshops or to return to career track selection, <a href="#egx-tracks" id="egx-reset-form-link" style="color: #92400e; font-weight: 700;">review all 13 courses below</a> or switch your status if selected by mistake.
-            </p>
-            <button type="button" id="egx-reopen-btn" class="egx-btn-secondary" style="margin-top: 12px; width: 100%;">
-              &larr; Change Selection
-            </button>
-          </div>
 
           <!-- High-Intent Qualified Thank-You View -->
           <div id="egx-success-view" class="egx-success-box egx-hidden">
@@ -1789,9 +1765,7 @@
           if (courseName && courseSelect) {
             courseSelect.value = courseName;
           }
-          // Ensure Step 1 visible if returning from soft-notice
           document.getElementById('egx-lead-form').classList.remove('egx-hidden');
-          document.getElementById('egx-soft-disqualify').classList.add('egx-hidden');
           document.getElementById('egx-hero-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
           pushEvent('egx_course_card_click', { course: courseName });
         });
@@ -1821,7 +1795,6 @@
       var errEl = document.getElementById('egx-form-error');
       var qualEl = document.getElementById('egx_qualification');
       var formEl = document.getElementById('egx-lead-form');
-      var softNoticeEl = document.getElementById('egx-soft-disqualify');
       var successViewEl = document.getElementById('egx-success-view');
 
       function showError(msg) {
@@ -1846,14 +1819,6 @@
           return;
         }
 
-        // Anti-waste gate: route Class 10-12 / Free-Laptop / Job-Only clicks to informational notice WITHOUT firing Ads conversion
-        if (qualEl.value === 'Disqualified_Free_or_School') {
-          formEl.classList.add('egx-hidden');
-          softNoticeEl.classList.remove('egx-hidden');
-          pushEvent('egx_soft_disqualified', { course: courseSelect.value });
-          return;
-        }
-
         step1El.classList.add('egx-hidden');
         step2El.classList.remove('egx-hidden');
         seg2El.classList.add('active');
@@ -1870,12 +1835,6 @@
         step1El.classList.remove('egx-hidden');
         seg2El.classList.remove('active');
         stepTextEl.textContent = 'Step 1 of 2';
-      });
-
-      document.getElementById('egx-reopen-btn').addEventListener('click', function () {
-        softNoticeEl.classList.add('egx-hidden');
-        formEl.classList.remove('egx-hidden');
-        qualEl.value = '';
       });
 
       function isValidIndianMobile(phone) {
@@ -1898,7 +1857,6 @@
         var nameVal = document.getElementById('egx_name').value.trim();
         var phoneVal = document.getElementById('egx_phone').value.replace(/\D/g, '');
         var emailVal = document.getElementById('egx_email').value.trim();
-        var consentChecked = document.getElementById('egx_consent').checked;
         var modeEl = document.querySelector('input[name="mode"]:checked');
 
         if (nameVal.length < 2) {
@@ -1913,10 +1871,6 @@
           showError('Please enter a valid email address.');
           return;
         }
-        if (!consentChecked) {
-          showError('Please confirm the program acknowledgement checkbox before submitting.');
-          return;
-        }
 
         var submitBtn = document.getElementById('egx-submit-btn');
         submitBtn.disabled = true;
@@ -1928,7 +1882,7 @@
           email: emailVal,
           course_of_interest: courseSelect.value,
           qualification: qualEl.value,
-          learning_mode: modeEl ? modeEl.value : 'Offline - Sector V Kolkata',
+          learning_mode: modeEl ? modeEl.value : 'Offline',
           call_time: document.getElementById('egx_call_time').value,
           submitted_at: new Date().toISOString()
         }, trackingData);
