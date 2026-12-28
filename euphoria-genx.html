@@ -13,7 +13,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PB44QF3');</script>
 <!-- End Google Tag Manager -->
-<!-- Google tag (gtag.js) -->
+<!-- Google Ads base tag. Keep this only if you are not also configuring
+     the same Google tag through GTM. The lead conversion itself is fired
+     through the GTM Custom Event: generate_lead. -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-10872930292"></script>
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -368,8 +370,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <nav class="bar" id="bar" aria-label="Quick contact"><a href="tel:+916291819183">Call</a><a href="https://wa.me/916291819183?text=Hi%20Euphoria%20GenX%2C%20I%20want%20to%20know%20about%20your%20courses.">WhatsApp</a><a href="#talk">Talk to us</a></nav>
 
 <script>
-/* DEVELOPER: put the lead URL (CRM, Google Sheet or form endpoint) here. While it is empty, leads are NOT saved. */
-const LEAD_URL="";
+/* Google Apps Script Web App endpoint for Google Sheets + email lead notifications. */
+const LEAD_URL="https://script.google.com/macros/s/AKfycbwX9dCtF9urDn7puDUWAVSmBF2OaUux50iEV_-USV-NGAY9CCPKSwQ0OJVgLM0xmx2JIw/exec";
 
 /* JOB ORIENTED: id, name, description, tools, modules/projects */
 const J=[
@@ -434,12 +436,48 @@ const digits=v=>v.replace(/\D/g,"").replace(/^(0091|91|0)(?=\d{10}$)/,"");
 $("f").onsubmit=async e=>{e.preventDefault();if(!$("s1").hidden){$("next").click();return}
  const a=check("name","e3","Please enter your full name.",v=>v.length>1),b=check("phone","e4","Please enter a valid 10-digit phone number.",v=>/^[6-9]\d{9}$/.test(digits(v)));const q=check("qual","e5","Please select your qualification.",v=>v);if(!a||!b||!q){$(!a?"name":!b?"phone":"qual").focus();return}
  const d=Object.fromEntries(new FormData($("f")));if(d.website)return;d.phone=digits(d.phone);
+ // Match the property names expected by the Google Apps Script endpoint.
+ d.qual=d.qualification||"";
+ d.msg=d.message||"";
  new URLSearchParams(location.search).forEach((v,k)=>{if(/^(utm_|gclid|fbclid)/.test(k))d[k]=v});
  const btn=$("f").querySelector("[type=submit]");btn.disabled=true;btn.textContent="Submitting…";
- try{if(LEAD_URL){const r=await fetch(LEAD_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(d)});if(!r.ok)throw 0}else console.warn("Demo form: lead not saved. Set LEAD_URL.");
-  const c=find(d.course);$("dn").textContent=d.name.trim().split(/\s+/)[0];$("dc").textContent=c?c[0]:"To be discussed";$("dm").textContent=d.mode;document.querySelectorAll(".dfr").forEach(x=>x.hidden=!c);if(c){$("dd").textContent=c[1]}
-  $("f").hidden=true;$("done").hidden=false;$("done").focus({preventScroll:true});requestAnimationFrame(()=>$("talk").scrollIntoView({behavior:"instant",block:"start"}));if(LEAD_URL){const leadId="egx_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);track("generate_lead",{course:d.course,mode:d.mode,transaction_id:leadId});if(typeof gtag==="function"){gtag("set","user_data",{phone_number:"+91"+d.phone});gtag("event","conversion",{send_to:"AW-10872930292/R0-OCILq6ZwYEPT_zsAo",transaction_id:leadId})}}
- }catch(x){$("e4").textContent="We could not submit your request. Please try again or call +91 62918 19183.";btn.disabled=false;btn.textContent="Request a call back"}};
+ try{
+  if(!LEAD_URL) throw new Error("LEAD_URL is not configured");
+  // text/plain avoids a CORS preflight for the Apps Script Web App.
+  const r=await fetch(LEAD_URL,{
+    method:"POST",
+    headers:{"Content-Type":"text/plain;charset=utf-8"},
+    body:JSON.stringify(d)
+  });
+  if(!r.ok) throw new Error("Lead API request failed");
+  const result=await r.json();
+  if(!result.success) throw new Error(result.message||"Lead was not saved");
+
+  const c=find(d.course);
+  $("dn").textContent=d.name.trim().split(/\s+/)[0];
+  $("dc").textContent=c?c[0]:"To be discussed";
+  $("dm").textContent=d.mode;
+  document.querySelectorAll(".dfr").forEach(x=>x.hidden=!c);
+  if(c) $("dd").textContent=c[1];
+
+  // This is the single success signal for GTM. Fire only after the API confirms success.
+  const leadId="egx_"+Date.now()+"_"+Math.random().toString(36).slice(2,8);
+  track("generate_lead",{
+    course:d.course,
+    mode:d.mode,
+    transaction_id:leadId
+  });
+
+  $("f").hidden=true;
+  $("done").hidden=false;
+  $("done").focus({preventScroll:true});
+  requestAnimationFrame(()=>$("talk").scrollIntoView({behavior:"instant",block:"start"}));
+ }catch(x){
+  console.error("Lead submission failed:",x);
+  $("e4").textContent="We could not submit your request. Please try again or call +91 62918 19183.";
+  btn.disabled=false;
+  btn.textContent="Request a call back";
+ }};
 new IntersectionObserver(x=>$("bar").classList.toggle("off",x[0].isIntersecting)).observe($("talk"));
 </script>
 </body></html>
